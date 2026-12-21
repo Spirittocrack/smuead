@@ -1,0 +1,52 @@
+---
+title: "Spot MCP"
+description: "Research, swap, transfer, execute, and automate token workflows"
+---
+
+Spot MCP connects your assistant to token research, swaps, transfers and liquidity provisioning. Manage and execute LP operations on **Uniswap on Robinhood Chain, Base and Ethereum (EVM)** and **Raydium on Solana** through one MCP connection.
+
+## Server URL
+
+```
+https://askgina.ai/ai/spot/mcp
+```
+
+<CardGroup cols={3}>
+  <Card title="Research" icon="search">
+    Prices, metadata, charts, trends, portfolios, addresses, and swap history.
+  </Card>
+  <Card title="Transact" icon="arrow-right-arrow-left">
+    Prepare swaps and transfers, execute quoted transactions, and run quoted LP operations.
+  </Card>
+  <Card title="Automate" icon="clock">
+    Create and manage scheduled prompts.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/spot-mcp/quick-start">
+    Connect and run a first Spot lookup.
+  </Card>
+  <Card title="Features and Allowlist" icon="list" href="/spot-mcp/features">
+    See every host tool the sandbox can call.
+  </Card>
+</CardGroup>
+
+<Warning>
+  Spot MCP can execute financial actions. For read-only research across Spot, Predictions, and
+  Perps, use [Gina Read](/mcp-access/gina-read).
+</Warning>
+
+## Liquidity positions
+
+Use [LP operations](/spot-mcp/liquidity-positions) for Uniswap on Robinhood Chain, Base and Ethereum, and Raydium on Solana. [LP analytics](/spot-mcp/lp-analytics) explains current values, historical performance and previews. The [LP agent workflow](/spot-mcp/lp-agent-workflow), [LP skills](/spot-mcp/lp-skills) and [scheduled LP monitoring](/spot-mcp/lp-scheduled-monitoring) cover scanning, proposals and recurring reviews. Connect through [Spot client setup](/spot-mcp/client-setup); Gina Read has a separate tool catalog.
+
+## Check that it works
+
+After you connect through [Spot client setup](/spot-mcp/client-setup), run `tools/list`. It should return `bash` and the native tools listed in the [tool reference](/spot-mcp/features). Then call `getSimplePrice` with:
+
+```json
+{ "ids": "ethereum", "vs_currencies": "usd" }
+```
+
+Expected: a tool result with the current ETH price in USD. An answer from the model's memory does not count.

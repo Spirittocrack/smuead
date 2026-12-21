@@ -1,0 +1,96 @@
+---
+title: "Get Started"
+description: "Connect your agent to Gina to monitor your portfolio or trade across supported markets."
+---
+
+## Choose your client
+
+<div className="gina-client-links" role="navigation" aria-label="Connect your agent">
+  <a href="/connect/chatgpt">
+    <img
+      className="gina-client-logo-mono"
+      src="/images/clients/chatgpt.svg"
+      alt="ChatGPT logo"
+      width="36"
+      height="36"
+      noZoom
+    />
+    <span>ChatGPT</span>
+  </a>
+  <a href="/connect/claude">
+    <img src="/images/clients/claude.svg" alt="Claude logo" width="36" height="36" noZoom />
+    <span>Claude</span>
+  </a>
+  <a href="/connect/grok-bot">
+    <img src="/images/clients/grok-bot.png" alt="Grok Bot logo" width="36" height="36" noZoom />
+    <span>Grok Bot</span>
+  </a>
+  <a href="/connect/hermes">
+    <img src="/images/clients/hermes.png" alt="Hermes Agent logo" width="36" height="36" noZoom />
+    <span>Hermes Agent</span>
+  </a>
+  <a href="/connect/openclaw">
+    <img src="/images/clients/openclaw.svg" alt="OpenClaw logo" width="36" height="36" noZoom />
+    <span>OpenClaw</span>
+  </a>
+  <a href="/connect/codex">
+    <img
+      className="gina-client-logo-mono"
+      src="/images/clients/codex.svg"
+      alt="Codex logo"
+      width="36"
+      height="36"
+      noZoom
+    />
+    <span>Codex</span>
+  </a>
+</div>
+
+Select your agent above to open its setup guide, or see [Antigravity](/connect/antigravity), [Perplexity](/connect/perplexity) and [other clients](/connect/other-clients). The client guides start with read-only access. Choose what you want your agent to do below to find the right connection.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/GvVQjeCrxZc"
+  title="Connect Gina video"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+></iframe>
+
+## What do you want to do?
+
+### Monitor your onchain portfolio
+
+Use the **read-only Ask Gina plugin** to review linked wallets, holdings across chains, and market positions. Your agent can research prices and inspect your portfolio without placing trades or moving funds. The plugin combines the Gina Read MCP connection with research skills.
+
+[Explore the read-only plugin](/agents/plugins-and-skills).
+
+### Have your agent trade crypto across chains
+
+Use **Spot MCP** to research tokens, prepare swaps and transfers, and execute transactions on supported chains. Connect this when you want your agent to act on your instructions, from swapping an asset to sending tokens.
+
+[Explore Spot MCP](/spot-mcp/index).
+
+### Have your agent trade on prediction markets
+
+Use **Predictions MCP** to discover Polymarket markets, inspect odds and order books, and buy or sell outcome shares. Your agent can also track positions and manage orders through the same connection.
+
+[Explore Predictions MCP](/predictions-mcp/index).
+
+### Have your agent trade perpetual futures
+
+Use **Perps MCP** to research Hyperliquid and HIP-3 markets, place orders, and manage perpetual-futures positions. Your agent can inspect margin and funding, adjust leverage, and set stop-loss or take-profit orders.
+
+[Explore Perps MCP](/perps-mcp/index).
+
+Spot, Predictions, and Perps use separate [write connections (Degen mode)](/write-access/index). Connect the markets you want your agent to trade; the read-only plugin does not grant execution access.
+
+Next: [First successful request](/start/first-request).
+
+## Check that it works
+
+Pick a client, finish its setup, then ask:
+
+> Use Gina to show ETH's price in USD over the past seven days. Include the time range and identify any missing data.
+
+Expected: a Gina tool result with ETH price history, shown as a chart or as text. Confirm the asset, quote currency and period. [First successful request](/start/first-request) has the full steps.

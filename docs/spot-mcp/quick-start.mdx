@@ -1,0 +1,40 @@
+---
+title: "Quick Start"
+description: "Add Spot MCP to your client, sign in and call getSimplePrice to confirm the tools and sandbox work."
+---
+
+## 1. Add the Server
+
+Follow [Spot client setup](/spot-mcp/client-setup) to add the server and authenticate. Use the configuration for your host.
+
+## 2. Sign In and Approve
+
+Restart the client, complete Gina OAuth in the browser, and approve Spot write access. `tools/list` should return `bash` plus the native tools in the [tool reference](/spot-mcp/features).
+
+## 3. Verify
+
+Call `getSimplePrice` directly with:
+
+```json
+{ "ids": "ethereum", "vs_currencies": "usd" }
+```
+
+To verify `bash` too:
+
+```json
+{ "command": "echo ok" }
+```
+
+```json
+{ "command": "host-tools --brief" }
+```
+
+Native MCP clients publish each tool's input schema. Inside `bash`, inspect a write schema with:
+
+```json
+{ "command": "host-tools schema quoteSpotTransaction" }
+```
+
+## Liquidity positions
+
+Use [LP operations](/spot-mcp/liquidity-positions) for Uniswap on Robinhood Chain, Base and Ethereum, and Raydium on Solana. [LP analytics](/spot-mcp/lp-analytics) explains current values, historical performance and previews. Connect through [Spot client setup](/spot-mcp/client-setup); Gina Read has a separate tool catalog.

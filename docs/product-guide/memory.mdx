@@ -1,0 +1,35 @@
+---
+title: "Files and memory"
+description: "Save research for future chats and understand the storage boundary."
+owner: "Ask Gina web team"
+lastReviewed: "2026-09-06"
+kind: "guide"
+includeInDocsAgent: true
+relatedSlugs:
+  - overview
+  - market-research
+  - recipes-and-webhooks
+  - safety-support-and-limitations
+---
+
+# Files and memory
+
+Open **Files** in the sidebar to browse available account files. Memory stores notes for later chats or recipes. Sign in and confirm your account has access.
+
+## Save and read a note
+
+1. Ask **“Write ‘Watch ETH and SOL’ to research/watchlist.md in my account Memory.”**
+2. Ask **“Read research/watchlist.md from my account Memory.”**
+3. Check the contents. A missing path should return an error.
+
+A write creates or replaces the whole file. To edit, read first and supply the full replacement. Keep a copy of anything you cannot lose.
+
+Account Memory and an external MCP sandbox's `/workspace` are separate. Name the storage surface when ambiguous. A recipe with file access can read the named file; the public Docs Agent cannot access private files.
+
+Never store passwords, tokens, private keys, or recovery phrases in notes.
+
+Related: [Automations](/product-guide/recipes-and-webhooks), [Research](/product-guide/market-research), [Safety](/product-guide/safety-support-and-limitations), [Product Guide](/product-guide).
+
+## Check that it works
+
+Ask Gina: "Read research/watchlist.md from my account Memory." After you saved the note above, Gina should return "Watch ETH and SOL". A path that does not exist should return an error.

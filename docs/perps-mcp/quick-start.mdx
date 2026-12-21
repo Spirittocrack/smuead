@@ -1,0 +1,61 @@
+---
+title: "Quick Start"
+description: "Connect to Gina's Perps MCP and run your first Hyperliquid lookup"
+---
+
+Get connected and run your first perps market query.
+
+## 1. Add the Server
+
+Follow [Perps client setup](/perps-mcp/client-setup) to add the server and authenticate. Use the configuration for your host.
+
+## 2. Connect & Sign In
+
+<Steps>
+  <Step title="Restart your client">
+    After adding the server, restart your MCP client or reload the window.
+  </Step>
+  <Step title="Sign in">
+    Your client will trigger the OAuth flow. Sign in to Gina and approve access.
+  </Step>
+  <Step title="Verify">
+    Once authenticated, `bash` will appear alongside your client's built-in tools. Try asking your
+    AI assistant: *"What tools do you have from the perps server?"*
+  </Step>
+</Steps>
+
+## 3. Run First Checks
+
+Call `bash` with:
+
+```json
+{ "command": "echo ok" }
+```
+
+You should see `ok` in the output.
+
+Then inspect the sandbox and host tools:
+
+```json
+{ "command": "capabilities --json" }
+```
+
+```json
+{ "command": "host-tools --brief" }
+```
+
+## 4. Get a Perps Price
+
+Ask your assistant to call `getHyperliquidPrice`, or call the native tool with:
+
+```json
+{ "coin": "BTC" }
+```
+
+You should see JSON output with current BTC perpetual futures price data.
+
+## Next Steps
+
+- [What You Can Do](/perps-mcp/features) - full features with example prompts
+- [Client Setup](/perps-mcp/client-setup) - detailed config for every client
+- [Troubleshooting](/perps-mcp/troubleshooting) - smoke test and common fixes

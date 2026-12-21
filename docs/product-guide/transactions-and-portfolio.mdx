@@ -1,0 +1,44 @@
+---
+title: "Transactions and portfolio"
+description: "Review holdings, request a proposal, and distinguish submission from settlement."
+owner: "Ask Gina web team"
+lastReviewed: "2026-09-28"
+kind: "guide"
+includeInDocsAgent: true
+relatedSlugs:
+  - overview
+  - wallet-and-account
+  - market-research
+  - networks-fees-and-pricing
+  - safety-support-and-limitations
+  - predictions
+  - perps
+  - liquidity-positions
+---
+
+# Transactions and portfolio
+
+Open the wallet or ask **“Show my portfolio across chains.”** Check the account, chain, asset, and freshness. Missing provider data is not a zero balance.
+
+## Prepare without submitting
+
+1. Confirm the full recipient address, network, asset, and amount.
+2. Ask **“Prepare to send 5 USDC on Base to [recipient address]. Do not execute.”** Replace the bracketed text with the verified address.
+3. Check the proposal's recipient, network, contract, amount, and fees.
+4. Give a separate execution instruction only when ready. Review material changes first.
+
+![Recipient verification card with an illustrative address and Verify Recipient button.](/images/product/recipient-review.png)
+
+_Actual recipient-verification component with a sample address. Never send funds to this example._
+
+## Execute and verify
+
+A direct **send** or **swap** instruction authorizes same-turn execution; no special “confirm execute” phrase is required. For swaps, specify input asset, amount, output asset, and network. Quotes expire and fees can change.
+
+Inspect **Trade History** or the chat result. Match the hash to your requested action. Submitted can mean pending; a hash alone does not guarantee finality. Check status before repeating an unclear send. Gina cannot recover a wrong send.
+
+## Liquidity positions
+
+**Wallet → Spot → Yield** shows Uniswap positions on Robinhood Chain, Base and Ethereum and Raydium positions on Solana. Select an exit, review its quote, press **Confirm**, then check status. CPMM uses withdrawal; a funded CLMM full exit can leave an empty position to close. See [Yield](/product-guide/liquidity-positions).
+
+Related: [Wallet](/product-guide/wallet-and-account), [Fees](/product-guide/networks-fees-and-pricing), [Safety](/product-guide/safety-support-and-limitations), [Product Guide](/product-guide).

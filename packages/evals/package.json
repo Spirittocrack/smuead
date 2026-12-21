@@ -1,0 +1,49 @@
+{
+  "name": "@askgina/evals",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vp -C ../.. pack --filter evals",
+    "check:marketplace:codex": "bun run build && bun dist/bin/check-codex-marketplace.js"
+  },
+  "dependencies": {
+    "@ai-sdk/harness": "1.0.102",
+    "@ai-sdk/harness-acp": "1.0.40",
+    "@ai-sdk/harness-codex": "1.0.104",
+    "@ai-sdk/mcp": "2.0.45",
+    "@ai-sdk/provider": "4.0.10",
+    "@ai-sdk/provider-utils": "5.0.36",
+    "@askgina/contracts": "workspace:*",
+    "@askgina/plugin-core": "workspace:*",
+    "@askgina/sdk": "workspace:*",
+    "@effect/platform-bun": "4.0.0-rc.111",
+    "@openrouter/ai-sdk-provider": "3.0.0",
+    "ai": "7.0.93",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "effect": "4.0.0-rc.111",
+    "ws": "8.23.1",
+    "yaml": "2.8.3",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.1"
+  },
+  "engines": {
+    "bun": "1.4.x"
+  }
+}

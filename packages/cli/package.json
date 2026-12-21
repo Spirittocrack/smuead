@@ -1,0 +1,33 @@
+{
+  "name": "@askgina/cli",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "bin": {
+    "ask-gina": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vp -C ../.. pack --filter cli"
+  },
+  "dependencies": {
+    "@askgina/sdk": "workspace:*",
+    "@effect/platform-bun": "4.0.0-rc.111",
+    "effect": "4.0.0-rc.111"
+  },
+  "engines": {
+    "bun": "1.4.x"
+  }
+}

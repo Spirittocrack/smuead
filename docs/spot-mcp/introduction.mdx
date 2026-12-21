@@ -1,0 +1,36 @@
+---
+title: "Introduction"
+description: "Connect to Spot MCP to research tokens, run swaps and transfers, manage liquidity positions and schedule prompts from your MCP client."
+---
+
+Spot MCP is Gina's dedicated write-capable server for token workflows. It exposes native tools for Spot reads, pool reads, Uniswap and Raydium liquidity positions, account support, swaps, transfers, transaction execution, and scheduling. It also retains a sandboxed `bash` tool for scripts, files, SQL, short waits, and composed workflows.
+
+## How It Works
+
+Your client connects to:
+
+```
+https://askgina.ai/ai/spot/mcp
+```
+
+After OAuth sign-in and approval, call the native tools directly for ordinary work. Use `capabilities`, `host-tools`, and `ts-exec` inside the sandbox when a workflow needs composition.
+
+<CardGroup cols={3}>
+  <Card title="Research" icon="search">
+    Inspect tokens, prices, charts, trends, portfolio context, and completed swaps.
+  </Card>
+  <Card title="Execute" icon="arrow-right-arrow-left">
+    Prepare swaps or transfers, execute a quoted transaction, or run a quoted LP operation.
+  </Card>
+  <Card title="Automate" icon="clock">
+    Create, inspect, update, pause, or delete scheduled prompts.
+  </Card>
+</CardGroup>
+
+## Access
+
+Spot MCP is controlled by the global `mcp_spot_enabled` rollout flag. Authentication and `tools:execute` are still required when the flag is enabled.
+
+## Liquidity positions
+
+Use [LP operations](/spot-mcp/liquidity-positions) for Uniswap on Robinhood Chain, Base and Ethereum, and Raydium on Solana. [LP analytics](/spot-mcp/lp-analytics) explains current values, historical performance and previews. Connect through [Spot client setup](/spot-mcp/client-setup); Gina Read has a separate tool catalog.

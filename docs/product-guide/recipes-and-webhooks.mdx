@@ -1,0 +1,66 @@
+---
+title: "Automations"
+description: "Build a workflow, inspect a simulated run, and choose when it runs."
+owner: "Ask Gina web team"
+lastReviewed: "2026-09-06"
+kind: "guide"
+includeInDocsAgent: true
+relatedSlugs:
+  - overview
+  - market-research
+  - memory
+  - safety-support-and-limitations
+  - automations/recipes
+  - automations/schedules
+  - automations/webhooks
+  - automations/copy-trading
+---
+
+# Automations
+
+Automations let Gina repeat a task without a new chat request each time. A recipe defines the work; a schedule or supported webhook determines when it runs. Creation and scheduling availability depend on your account.
+
+![Gina Automations overview with search, type and status filters, and cards showing schedules, run counts, and live or paused states.](/images/product/automations-overview.png)
+
+_Automations in the Gina web app, captured September 7, 2026. Statuses and run counts are shown as captured._
+
+- [Recipes](/product-guide/automations/recipes): build and test a reusable task.
+- [Schedules](/product-guide/automations/schedules): choose a cadence and monitor runs.
+- [Webhooks](/product-guide/automations/webhooks): respond to supported events and inspect triggers.
+- [Copy trading](/product-guide/automations/copy-trading): review a trader and configure supported automated execution.
+
+## Create and test
+
+1. Choose **Create** in the sidebar.
+2. Ask **“Each weekday at 9 AM Europe/London, summarize BTC and ETH market changes with sources. Do not trade.”**
+3. Review the workflow and inputs. Confirm it performs only the intended research.
+4. Keep **Simulated mode** enabled and choose **Run**.
+5. Inspect step statuses and output; correct failures before scheduling.
+
+![Create composer with Morning recap, BTC news, and Weekly summary suggestions.](/images/product/create-prompt.png)
+
+_Actual Create component in Storybook._
+
+Simulated runs can use live data while simulating side effects. **Run Live** may perform real actions; do not use live trading as an onboarding test.
+
+![Run Results showing completion, execution mode, step timeline, and outputs.](/images/product/workflow-results.png)
+
+_Sample result illustrating live-run labels; no workflow was executed for this screenshot._
+
+## Schedule and monitor
+
+Choose **Schedule**, select a suggested cadence or enter a custom one, and check its time zone. The panel uses **Schedule workflow now** or **Apply custom cadence**. Review the resulting schedule. Open **Automations** to inspect configured work and runs.
+
+Accepted can mean queued, not completed. Runs may be late or fail because of data, limits, or timeouts.
+
+## Recipes and webhooks
+
+Use the recipe's own trigger configuration for supported webhooks. Its event, signature, and payload must match; there is no universal payload. Never put secrets in prompts or payloads. Avoid relying on a run when failure could cause harm.
+
+Gina Read only inspects schedules; changes require [write access](/write-access/index). Account [Memory](/product-guide/memory) differs from MCP `/workspace`.
+
+Related: [Research](/product-guide/market-research), [Safety](/product-guide/safety-support-and-limitations), [Product Guide](/product-guide).
+
+## Check that it works
+
+Ask Gina: "Each weekday at 9 AM Europe/London, summarize BTC and ETH market changes with sources. Do not trade." Gina should build a workflow. With **Simulated mode** on, choose **Run**. Run Results should show a **Simulated** badge and a status for each step. After you schedule it, **Automations** lists it as **Live** or **Paused**.

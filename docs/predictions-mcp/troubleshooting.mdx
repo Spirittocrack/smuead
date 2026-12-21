@@ -1,0 +1,112 @@
+---
+title: "Troubleshooting"
+description: "Verify your connection and fix common issues with Gina Predictions MCP"
+---
+
+## Smoke Test
+
+A quick checklist to verify everything is working.
+
+### Prerequisites
+
+<Check>Your MCP client is installed and running</Check>
+<Check>You've added `https://askgina.ai/ai/predictions/mcp` as a server</Check>
+<Check>You can open a browser for OAuth sign-in</Check>
+
+### Run These Checks
+
+<Steps>
+  <Step title="Check the tool list">
+    Open your client's tool list for the `predictions` server.
+    <Check>Expected: the [native Predictions tools](/predictions-mcp/tools) and `bash`, with every Execute tool marked destructive</Check>
+  </Step>
+  <Step title="Fetch markets">
+    Call the native `getExpiringMarkets` tool with `{"timeWindow":"today","limit":5}`.
+    <Check>Expected: JSON with up to five markets that end today</Check>
+  </Step>
+  <Step title="Check the sandbox">
+    Call `bash` with `{ "command": "echo ok" }`.
+    <Check>Expected: `ok`</Check>
+  </Step>
+</Steps>
+
+All checks pass? You're fully connected!
+
+---
+
+## Common Issues
+
+### 1. Check the Server URL
+
+Make sure your MCP client is using this exact URL:
+
+```
+https://askgina.ai/ai/predictions/mcp
+```
+
+<Warning>
+  If the URL is different (even slightly), remove the server and add it again with the correct URL.
+</Warning>
+
+### 2. Sign-In Not Working
+
+<Steps>
+  <Step title="Trigger auth">
+    Your client should trigger OAuth automatically. If not: - **Claude Code:** run `/mcp` and pick
+    `predictions` - **Codex:** run `codex mcp login predictions` - **Cursor:** go to Settings → MCP
+    and check status
+  </Step>
+  <Step title="Complete sign-in">Sign in to Gina in the browser window that opens.</Step>
+  <Step title="Approve access">Click "Approve" when prompted.</Step>
+  <Step title="Retry">
+    Return to your MCP client. The native Predictions tools and `bash` should appear.
+  </Step>
+</Steps>
+
+### 3. No Browser Window Opens
+
+Some MCP clients show a sign-in link or "Authorize" button instead of opening a browser automatically.
+
+- Look in your client UI for an auth link and follow it
+- Try these client-specific commands:
+
+<Tabs>
+  <Tab title="Claude Code">Start `claude`, then run `/mcp` and pick `predictions`.</Tab>
+  <Tab title="Codex">```bash codex mcp login predictions ```</Tab>
+  <Tab title="Cursor">
+    Restart Cursor, then open any chat and ask to use the predictions tool. The OAuth flow should
+    trigger.
+  </Tab>
+  <Tab title="OpenCode">```bash opencode mcp auth predictions ```</Tab>
+</Tabs>
+
+### 4. Signed In But No Tools
+
+If you signed in but no Predictions tools appear:
+
+<Steps>
+  <Step title="Remove the server">Remove `predictions` from your MCP client.</Step>
+  <Step title="Re-add it">
+    Add the server again with URL `https://askgina.ai/ai/predictions/mcp`.
+  </Step>
+  <Step title="Re-authenticate">Restart your client and complete the sign-in flow again.</Step>
+</Steps>
+
+### 5. Tool Calls Fail
+
+Read the tool's input schema in your client's tool list before retrying. A `bash` script that calls a host tool can print its schema with `host-tools schema <toolName>`.
+
+<Tip>
+  If a call fails, check that your input JSON is valid. A common issue is missing or mismatched
+  quotes in the JSON argument.
+</Tip>
+
+### 6. Connection Timeout
+
+- Check your internet connection
+- Try a different network (VPN or corporate firewalls can block MCP connections)
+- Ensure the server URL uses `https://` (not `http://`)
+
+## Still Stuck?
+
+Check the [FAQ](/predictions-mcp/faq) or reach out on [Twitter/X](https://x.com/askginadotai).

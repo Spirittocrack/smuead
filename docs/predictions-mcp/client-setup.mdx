@@ -1,0 +1,64 @@
+---
+title: "Predictions client setup"
+description: "Connect predictions execution tools using the right host configuration."
+---
+
+This is **write access (Degen mode)**. It requests `tools:execute` and can perform predictions actions. For research only, use [Gina Read](/mcp-access/gina-read).
+
+To install the Predictions connection as a plugin instead, use `ask-gina-predictions`. See [install for your host](/agents/plugins-and-skills#install-for-your-host).
+
+## Claude Code
+
+```sh
+claude mcp add --transport http predictions https://askgina.ai/ai/predictions/mcp
+```
+
+Open `/mcp` in Claude Code and complete OAuth. See [Claude setup](/connect/claude) for the host's authentication flow.
+
+## Codex
+
+```sh
+codex mcp add predictions --url https://askgina.ai/ai/predictions/mcp
+codex mcp login predictions
+```
+
+Alternatively, merge this into your Codex configuration, then run the login command:
+
+```toml
+[mcp_servers.predictions]
+url = "https://askgina.ai/ai/predictions/mcp"
+```
+
+## Cursor
+
+Merge the entry into `.cursor/mcp.json` or `~/.cursor/mcp.json`, preserving other servers:
+
+```json
+{
+  "mcpServers": {
+    "predictions": {
+      "url": "https://askgina.ai/ai/predictions/mcp"
+    }
+  }
+}
+```
+
+Connect and complete Gina OAuth from Cursor's MCP settings.
+
+## Other clients and manual tokens
+
+Use a [Streamable HTTP client](/connect/other-clients) with this venue URL. Check the host's support for execution tools before connecting. For Bearer-token clients, follow [authentication](/agents/authentication) and deliberately choose **Full access — view and execute**; keep only the required venue entry.
+
+The credential must be valid for this venue and carry `tools:execute`. A read-only token or an old Gina execute grant is not a substitute. Complete a fresh connection if the grant is rejected.
+
+Next: run the [read-only connection checks](/predictions-mcp/quick-start) before attempting execution.
+
+## Check that it works
+
+Restart the client and complete Gina OAuth. In Claude Code, `/mcp` should list `predictions` as connected, and `bash` and the native tools should appear in the tool list. Call the native `searchPredictionMarkets` tool with:
+
+```json
+{ "query": "NBA" }
+```
+
+Expected: JSON with live Polymarket market rows under `data.payload`. This only reads data. If the tools are missing, remove the server, add it again and reconnect.
